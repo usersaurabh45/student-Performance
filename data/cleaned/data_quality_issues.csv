@@ -1,0 +1,9 @@
+source_file,student_id,subject_code,raw_value,issue_type,action_taken
+raw_marks.csv,S004,DBMS,76,DUPLICATE_RECORD,Dropped duplicate row (kept first occurrence)
+raw_marks.csv,S014,PROG,AB,ABSENT_MARK,Set marks to NULL (not 0) and exam_status = ABSENT
+raw_marks.csv,S016,PROG,108,INVALID_MARK_OUT_OF_RANGE,Set out-of-range mark to NULL and exam_status = INVALID_REMOVED
+raw_marks.csv,S019,DBMS,<BLANK>,MISSING_VALUE,Set marks to NULL (not 0) and exam_status = MISSING
+raw_attendance.csv,S008,-,-4/40,INVALID_ATTENDANCE_RANGE,Removed invalid attendance row outside 0..total_classes
+raw_attendance.csv,S013,-,43/40,INVALID_ATTENDANCE_RANGE,Removed invalid attendance row outside 0..total_classes
+raw_attendance.csv,S999,-,45/40,UNKNOWN_STUDENT_AND_INVALID_ATTENDANCE,Removed row for unknown student_id with out-of-range attendance
+raw_attendance.csv,S005,-,32/40,DUPLICATE_RECORD,Dropped duplicate attendance row (kept first occurrence)

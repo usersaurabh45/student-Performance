@@ -1,0 +1,21 @@
+student_id,student_name,class_section,math_marks,dbms_marks,prog_marks,avg_marks,attended_classes,total_classes,attendance_pct,expected_grade,expected_result,expected_merit_rank,test_case_note
+S001,Aarav Sharma,CS-A,92,90,94,92.00,38,40,95.00,A+,PASS,1,Tied Topper #1
+S002,Priya Patel,CS-A,85,88,82,85.00,36,40,90.00,A,PASS,5,Standard PASS + lowercase/space cleanup
+S003,Rohan Verma,CS-A,76,72,74,74.00,34,40,85.00,B,PASS,8,Standard PASS
+S004,Sneha Iyer,CS-A,78,76,80,78.00,35,40,87.50,B,PASS,6,Duplicate DBMS row cleaned + Tied Rank #6
+S005,Kabir Nair,CS-A,64,68,63,65.00,32,40,80.00,C,PASS,11,Duplicate attendance row cleaned
+S006,Ananya Gupta,CS-A,84,86,85,85.00,28,40,70.00,A,FAIL,,Low attendance (<75%) despite A-level marks
+S007,Vikram Joshi,CS-A,54,58,53,55.00,31,40,77.50,D,PASS,12,Standard PASS (Grade D)
+S008,Meera Reddy,CS-A,89,91,87,89.00,37,40,92.50,A,PASS,3,Invalid negative attendance (-4/40) removed
+S009,Arjun Mehta,CS-A,72,74,70,72.00,30,40,75.00,B,PASS,9,Exact attendance boundary (75.0%)
+S010,Diya Kapoor,CS-A,75,34,71,60.00,34,40,85.00,F,FAIL,,Failed single subject (DBMS=34 < 40)
+S011,Aditya Rao,CS-B,91,95,90,92.00,39,40,97.50,A+,PASS,1,Tied Topper #1
+S012,Neha Kulkarni,CS-B,78,80,76,78.00,34,40,85.00,B,PASS,6,Tied Rank #6 with S004
+S013,Siddharth Das,CS-B,88,84,86,86.00,36,40,90.00,A,PASS,4,Invalid >100% attendance (43/40) removed
+S014,Pooja Menon,CS-B,82,78,NULL (AB),80.00,32,40,80.00,I,FAIL,,Absent mark (AB) kept as NULL (not 0)
+S015,Karan Malhotra,CS-B,62,68,65,65.00,25,40,62.50,C,FAIL,,Low attendance (<75%)
+S016,Ishita Banerjee,CS-B,74,70,NULL (was 108),72.00,33,40,82.50,I,FAIL,,Invalid mark (108) cleaned to NULL
+S017,Rahul Saxena,CS-B,40,48,44,44.00,32,40,80.00,E,PASS,13,Exact pass mark boundary (MATH=40)
+S018,Tanvi Deshmukh,CS-B,68,64,66,66.00,35,40,87.50,C,PASS,10,Standard PASS (Grade C)
+S019,Manish Tiwari,CS-B,65,NULL (blank),71,68.00,31,40,77.50,I,FAIL,,Missing blank mark kept as NULL (not 0)
+S020,Riya Chatterjee,CS-B,35,42,37,38.00,26,40,65.00,F,FAIL,,Failed marks (<40) and low attendance (<75%)

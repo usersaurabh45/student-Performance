@@ -1,0 +1,21 @@
+student_id,student_name,class_section,gender,attended_classes,total_classes,attendance_pct,attendance_status,attempted_subjects,absent_or_missing_count,total_marks,avg_marks,min_mark,grade,final_result,result_remark,merit_rank
+S001,Aarav Sharma,CS-A,M,38,40,95.0,OK,3,0.0,276.0,92.0,90.0,A+,PASS,Passed all criteria,1
+S002,Priya Patel,CS-A,F,36,40,90.0,OK,3,0.0,255.0,85.0,82.0,A,PASS,Passed all criteria,5
+S003,Rohan Verma,CS-A,M,34,40,85.0,OK,3,0.0,222.0,74.0,72.0,B,PASS,Passed all criteria,8
+S004,Sneha Iyer,CS-A,F,35,40,87.5,OK,3,0.0,234.0,78.0,76.0,B,PASS,Passed all criteria,6
+S005,Kabir Nair,CS-A,M,32,40,80.0,OK,3,0.0,195.0,65.0,63.0,C,PASS,Passed all criteria,11
+S006,Ananya Gupta,CS-A,F,28,40,70.0,LOW,3,0.0,255.0,85.0,84.0,A,FAIL,Low attendance (< 75%),
+S007,Vikram Joshi,CS-A,M,31,40,77.5,OK,3,0.0,165.0,55.0,53.0,D,PASS,Passed all criteria,12
+S008,Meera Reddy,CS-A,F,37,40,92.5,OK,3,0.0,267.0,89.0,87.0,A,PASS,Passed all criteria,3
+S009,Arjun Mehta,CS-A,M,30,40,75.0,OK,3,0.0,216.0,72.0,70.0,B,PASS,Passed all criteria,9
+S010,Diya Kapoor,CS-A,F,34,40,85.0,OK,3,0.0,180.0,60.0,34.0,F,FAIL,Failed subject (< 40),
+S011,Aditya Rao,CS-B,M,39,40,97.5,OK,3,0.0,276.0,92.0,90.0,A+,PASS,Passed all criteria,1
+S012,Neha Kulkarni,CS-B,F,34,40,85.0,OK,3,0.0,234.0,78.0,76.0,B,PASS,Passed all criteria,6
+S013,Siddharth Das,CS-B,M,36,40,90.0,OK,3,0.0,258.0,86.0,84.0,A,PASS,Passed all criteria,4
+S014,Pooja Menon,CS-B,F,32,40,80.0,OK,2,1.0,160.0,80.0,78.0,I,FAIL,Absent or missing mark,
+S015,Karan Malhotra,CS-B,M,25,40,62.5,LOW,3,0.0,195.0,65.0,62.0,C,FAIL,Low attendance (< 75%),
+S016,Ishita Banerjee,CS-B,F,33,40,82.5,OK,2,1.0,144.0,72.0,70.0,I,FAIL,Absent or missing mark,
+S017,Rahul Saxena,CS-B,M,32,40,80.0,OK,3,0.0,132.0,44.0,40.0,E,PASS,Passed all criteria,13
+S018,Tanvi Deshmukh,CS-B,F,35,40,87.5,OK,3,0.0,198.0,66.0,64.0,C,PASS,Passed all criteria,10
+S019,Manish Tiwari,CS-B,M,31,40,77.5,OK,2,1.0,136.0,68.0,65.0,I,FAIL,Absent or missing mark,
+S020,Riya Chatterjee,CS-B,F,26,40,65.0,LOW,3,0.0,114.0,38.0,35.0,F,FAIL,Failed subject (< 40); Low attendance (< 75%),

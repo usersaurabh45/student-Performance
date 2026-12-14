@@ -1,0 +1,21 @@
+student_id,student_name,class_section,gender
+S001,Aarav Sharma,CS-A,M
+S002,Priya Patel,cs-a,F
+S003,Rohan Verma,CS-A,M
+S004,Sneha Iyer,CS-A,F
+S005,Kabir Nair,CS-A,M
+S006,Ananya Gupta,CS-A,F
+S007,Vikram Joshi,CS-A,M
+S008,Meera Reddy,CS-A,F
+S009,Arjun Mehta,CS-A,M
+S010,Diya Kapoor,CS-A,F
+S011,Aditya Rao,CS-B,M
+S012,Neha Kulkarni,CS-B,F
+S013,Siddharth Das,cs-b,M
+S014,Pooja Menon,CS-B,F
+S015,Karan Malhotra,CS-B,M
+S016,Ishita Banerjee,CS-B,F
+S017,Rahul Saxena,CS-B,M
+S018,Tanvi Deshmukh,CS-B,F
+S019,Manish Tiwari,CS-B,M
+S020,Riya Chatterjee,CS-B,F

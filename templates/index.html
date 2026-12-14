@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance &amp; Attendance Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Left Navigation Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">SP</div>
+                <div>
+                    <div class="brand-title">Academic Analytics</div>
+                    <div class="brand-sub">Performance &amp; Attendance</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">Navigation</span>
+                <nav class="side-nav" aria-label="Dashboard Sections">
+                    <button class="tab-btn active" data-tab="overview" type="button">Overview &amp; Charts</button>
+                    <button class="tab-btn" data-tab="students" type="button">All Students</button>
+                    <button class="tab-btn" data-tab="watchlist" type="button">At-Risk Watchlist</button>
+                    <button class="tab-btn" data-tab="quality" type="button">Data Quality Audit</button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">Active Repository</span>
+                <div class="source-badge">
+                    <span class="dot-live"></span>
+                    <span id="dataSourceLabel">{{ initial_data.source_name }}</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section rules-box">
+                <span class="sidebar-label">Evaluation Rules</span>
+                <ul>
+                    <li>Pass Mark: <strong>40 / 100</strong> per subject</li>
+                    <li>Min Attendance: <strong>75.0%</strong></li>
+                    <li>Absent Marks: <strong>NULL</strong> (never 0)</li>
+                    <li>Tied Ranks: Standard <code>RANK()</code></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <h1>Student Performance &amp; Attendance Dashboard</h1>
+                    <p class="subtitle">Academic overview for 20 students across Sections CS-A &amp; CS-B</p>
+                </div>
+                <div class="topbar-actions">
+                    <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export Filtered CSV</button>
+                    <button id="runCleaningBtn" class="btn btn-primary" type="button">Re-run Cleaning Pipeline</button>
+                </div>
+            </header>
+
+            <div id="statusToast" class="toast hidden" role="status"></div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid" aria-label="Key Performance Indicators">
+                <article class="kpi-card accent-border-slate">
+                    <span class="kpi-label">Total Students</span>
+                    <strong id="kpiTotalStudents" class="kpi-value">{{ initial_data.kpis.total_students }}</strong>
+                    <span id="kpiPassedSub" class="kpi-sub">{{ initial_data.kpis.passed_students }} passed all criteria</span>
+                </article>
+                <article class="kpi-card accent-border-indigo">
+                    <span class="kpi-label">Class Pass Rate</span>
+                    <strong id="kpiPassRate" class="kpi-value text-indigo">{{ "%.2f"|format(initial_data.kpis.pass_rate_pct) }}%</strong>
+                    <span class="kpi-sub">All subjects &ge; 40 &amp; Att &ge; 75%</span>
+                </article>
+                <article class="kpi-card accent-border-blue">
+                    <span class="kpi-label">Student Avg Marks</span>
+                    <strong id="kpiStudentAvg" class="kpi-value">{{ "%.2f"|format(initial_data.kpis.student_avg_marks) }}</strong>
+                    <span id="kpiSubjectAvgSub" class="kpi-sub">Subject mark avg: {{ "%.2f"|format(initial_data.kpis.subject_avg_marks) }}</span>
+                </article>
+                <article class="kpi-card accent-border-teal">
+                    <span class="kpi-label">Attendance Rate</span>
+                    <strong id="kpiAttendanceRate" class="kpi-value">{{ "%.2f"|format(initial_data.kpis.attendance_rate_pct) }}%</strong>
+                    <span class="kpi-sub">Threshold: 75.00%</span>
+                </article>
+                <article class="kpi-card accent-border-amber">
+                    <span class="kpi-label">Low Attendance</span>
+                    <strong id="kpiLowAttendance" class="kpi-value text-amber">{{ initial_data.kpis.low_attendance_count }}</strong>
+                    <span class="kpi-sub">Students below 75%</span>
+                </article>
+                <article class="kpi-card accent-border-green">
+                    <span class="kpi-label">Topper(s) &mdash; Rank 1</span>
+                    <strong id="kpiTopperNames" class="kpi-value kpi-value-sm">{{ initial_data.kpis.topper_names }}</strong>
+                    <span id="kpiTopperScore" class="kpi-sub">Score: {{ "%.2f"|format(initial_data.kpis.topper_score) if initial_data.kpis.topper_score is not none else "-" }}</span>
+                </article>
+            </section>
+
+            <!-- Filters -->
+            <section class="filter-bar card">
+                <div class="filter-group">
+                    <label for="filterSection">Class Section</label>
+                    <select id="filterSection">
+                        <option value="ALL">All Sections</option>
+                        <option value="CS-A">CS-A</option>
+                        <option value="CS-B">CS-B</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterResult">Final Result</label>
+                    <select id="filterResult">
+                        <option value="ALL">All Results</option>
+                        <option value="PASS">PASS</option>
+                        <option value="FAIL">FAIL</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterGrade">Grade</label>
+                    <select id="filterGrade">
+                        <option value="ALL">All Grades</option>
+                        <option value="A+">A+</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                        <option value="I">I (Incomplete)</option>
+                    </select>
+                </div>
+                <div class="filter-group filter-search">
+                    <label for="filterSearch">Search Student</label>
+                    <input id="filterSearch" type="text" placeholder="Search by ID or name (e.g. S001, Aarav)..." />
+                </div>
+                <div class="filter-actions">
+                    <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+                </div>
+            </section>
+
+            <!-- Tab 1: Overview & Charts -->
+            <section id="tab-overview" class="tab-panel active">
+                <div class="charts-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Section Comparison (CS-A vs CS-B)</h2>
+                            <span class="hint">Pass rate, avg marks &amp; attendance</span>
+                        </div>
+                        <div id="sectionComparisonChart"></div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Subject Average Marks</h2>
+                            <span class="hint">Excludes NULL (absent/missing) scores</span>
+                        </div>
+                        <div id="subjectAvgChart"></div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Grade Distribution</h2>
+                            <span class="hint">Students per grade tier</span>
+                        </div>
+                        <div id="gradeDistChart"></div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Attendance % vs Average Marks</h2>
+                            <span class="hint">Click any dot to drill down</span>
+                        </div>
+                        <div id="scatterChart"></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Tab 2: All Students -->
+            <section id="tab-students" class="tab-panel">
+                <article class="card">
+                    <div class="card-header">
+                        <h2>Student Performance &amp; Verification Table</h2>
+                        <span class="hint">Click column headers to sort &bull; Click any row for subject breakdown</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="student_id">ID</th>
+                                    <th class="sortable" data-sort="student_name">Student Name</th>
+                                    <th class="sortable" data-sort="class_section">Section</th>
+                                    <th class="sortable" data-sort="avg_marks">Avg Marks</th>
+                                    <th class="sortable" data-sort="attendance_pct">Attendance</th>
+                                    <th class="sortable" data-sort="grade">Grade</th>
+                                    <th class="sortable" data-sort="final_result">Result</th>
+                                    <th class="sortable" data-sort="merit_rank">Rank</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Tab 3: At-Risk Watchlist -->
+            <section id="tab-watchlist" class="tab-panel">
+                <div class="two-col-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Low-Attendance Watchlist (&lt; 75%)</h2>
+                            <span class="hint">Attendance intervention priority</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Section</th>
+                                        <th>Classes</th>
+                                        <th>Attendance %</th>
+                                        <th>Avg Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lowAttendanceBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Failing &amp; Incomplete Students</h2>
+                            <span class="hint">Academic, absent, or attendance failures</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Section</th>
+                                        <th>Grade</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="failingStudentsBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Tab 4: Data Quality Audit -->
+            <section id="tab-quality" class="tab-panel">
+                <article class="card">
+                    <div class="card-header">
+                        <h2>Data-Quality Audit Log</h2>
+                        <span class="hint">Automated validation checks caught during ingestion</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Source File</th>
+                                    <th>Student ID</th>
+                                    <th>Subject</th>
+                                    <th>Raw Value</th>
+                                    <th>Issue Type</th>
+                                    <th>Action Taken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issuesTableBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <!-- Student Drill-Down Modal -->
+    <div id="studentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content card">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Student Details</h2>
+                    <p id="modalSubtitle" class="hint"></p>
+                </div>
+                <button id="closeModalBtn" class="btn btn-secondary" type="button">Close</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        window.INITIAL_DATA = {{ initial_data | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
